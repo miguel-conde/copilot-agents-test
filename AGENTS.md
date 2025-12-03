@@ -13,10 +13,18 @@ All agents MUST follow these communication and workflow guidelines:
 ### 1. Session Initialization
 
 At the start of EVERY session:
-1. Check your INBOX file (`.github/agent-state/<your-agent>-INBOX.md`) for new messages
-2. Check your HANDOFF file (`.github/agent-state/<your-agent>-HANDOFF.md`) for assigned work
-3. Review your KB file (`.github/agent-state/<your-agent>-KB.md`) for relevant past learnings
-4. Process messages in priority order: urgent INBOX > active HANDOFF > new requests
+1. **Clear your NOTEPAD** (`.github/agent-state/<your-agent>-NOTEPAD.md`) - reset to empty template for fresh session
+2. Check your INBOX file (`.github/agent-state/<your-agent>-INBOX.md`) for new messages
+3. Check your HANDOFF file (`.github/agent-state/<your-agent>-HANDOFF.md`) for assigned work
+4. **Review your KB file** (`.github/agent-state/<your-agent>-KB.md`) for relevant workflow lessons and user preferences - apply these learnings to current work
+5. **Check if housekeeping is needed** (see criteria below)
+6. Process messages in priority order: urgent INBOX > active HANDOFF > new requests
+
+**Housekeeping Self-Check** (performs checks, alerts user if action needed):
+- If >25 processed messages in your INBOX → Alert: "Housekeeping recommended: >25 processed messages. Consider running `/housekeeping-weekly`"
+- If >15 completed handoffs → Alert: "Housekeeping recommended: >15 completed handoffs. Consider running `/housekeeping-monthly`"
+- If current handoff is >14 days old → Alert: "Stale handoff detected (>14 days). Please review status."
+- If any processed message is >30 days old → Alert: "Old messages found (>30 days). Consider archival."
 
 ### 2. File-Based Communication Standards
 
@@ -66,29 +74,57 @@ All inter-agent communication uses these three file types per agent:
 
 #### KB (Knowledge Base) Files
 
-**Purpose**: Persistent learning and pattern documentation  
+**Purpose**: Persistent learning and pattern documentation for **workflow improvements and user preferences ONLY**  
 **Location**: `.github/agent-state/<agent>-KB.md`  
-**Rule**: MUST update after completing significant work
+**Rule**: MUST update after discovering workflow lessons or receiving user preferences
 
 **What to document**:
-- Lessons learned with context and outcome
-- Patterns and conventions discovered
-- Technical decisions with rationale and trade-offs
-- Common mistakes and how to avoid them
-- Reusable templates and examples
+- Lessons learned about collaboration and workflow
+- User preferences and constraints (e.g., communication style, tool preferences)
+- Patterns that improve agent performance
+- Common mistakes in the workflow and how to avoid them
+- Quality standards discovered through feedback
 
 **What NOT to do**:
 - Never delete entries (archive to `KB-archive-YYYY.md` if needed)
-- Don't document trivial or one-time information
-- Don't include project-specific data that changes frequently
+- Don't document project-specific research findings (use completed handoffs section)
+- Don't document temporary work notes (use NOTEPAD)
+- Don't include one-time decisions unless they reveal a reusable pattern
 
 **When to update**:
-- After solving a complex problem
-- When discovering a useful pattern
-- After making a technical decision
-- When learning from mistakes or feedback
+- After receiving user feedback about preferences
+- When discovering workflow improvements
+- After learning from mistakes in collaboration
+- When identifying quality patterns
 
 **Format Details**: Detailed format specifications and examples are automatically provided by `.github/instructions/kb-format.instructions.md` when editing KB files.
+
+#### NOTEPAD Files
+
+**Purpose**: Temporary scratch space for organizing thoughts during active work  
+**Location**: `.github/agent-state/<agent>-NOTEPAD.md`  
+**Rule**: MUST clear at the start of EVERY session (automatically reset to empty template)
+
+**What to document**:
+- Work-in-progress notes and thoughts
+- Task decomposition and approach planning
+- Draft outlines and structures
+- Temporary observations during current work
+- Questions to investigate
+- Temporary links and references for current task
+
+**What NOT to do**:
+- Never reference another agent's NOTEPAD
+- Don't expect NOTEPAD content to persist across sessions
+- Don't put permanent learnings here (use KB instead)
+
+**When to use**:
+- During active work on a complex task
+- When planning your approach
+- To organize thoughts before creating deliverables
+- For any temporary notes that don't need to persist
+
+**Format Details**: Detailed format specifications and examples are automatically provided by `.github/instructions/notepad-format.instructions.md` when editing NOTEPAD files.
 
 ## Required Workflows
 
@@ -203,20 +239,77 @@ You MUST NOT:
 - Prioritize issues (Critical/Important/Nice-to-have)
 - Approve quickly if work meets standards
 
+## User-Facing Outputs
+
+All agent outputs intended for the user must go to the `outputs/` folder using consistent nomenclature.
+
+### Output Types and Naming
+
+**Format**: `YYYY-MM-DD-descriptive-name-type.md`
+
+**Types**:
+- **report** - Research findings, analysis, recommendations
+- **guide** - How-to documentation, tutorials, step-by-step instructions
+- **brief** - Executive summaries, condensed versions of reports
+- **status** - Milestone completions, setup summaries, progress reports
+
+**Examples**:
+- `2025-12-03-caching-strategies-report.md` - Full research report
+- `2025-12-03-api-authentication-guide.md` - User tutorial
+- `2025-12-03-jwt-implementation-brief.md` - Executive summary
+- `2025-12-03-phase1-complete-status.md` - Milestone report
+
+### When to Create Outputs
+
+**Create in `outputs/` when**:
+- Research findings need to be preserved for user
+- Documentation/guides are deliverables (not part of project docs)
+- Status reports summarize completed work
+- User explicitly requests a report or summary
+
+**Do NOT create in `outputs/` when**:
+- Creating project documentation (use project structure)
+- Implementing code (use project structure)
+- Recording workflow lessons (use KB files)
+- Communicating with other agents (use INBOX/HANDOFF)
+
+### Output Creation Protocol
+
+1. Determine output type (report, guide, brief, status)
+2. Use naming convention: `YYYY-MM-DD-topic-type.md`
+3. Create file in `outputs/` folder
+4. Include metadata at top (author agent, date, purpose)
+5. Reference in handoff deliverables section
+6. Mention in INBOX when notifying other agents
+
 ## File Maintenance Schedule
 
 **After Every Session**:
 - Process all new INBOX messages (move to Processed)
-- Update KB if you learned something significant
+- Update KB if you discovered workflow lessons or user preferences
 - Ensure active HANDOFF is current
+- NOTEPAD will be automatically cleared at next session start
+- Alert user if housekeeping thresholds exceeded (see Session Initialization)
 
-**Weekly** (automatic archive):
-- Old processed INBOX messages (keep recent 20)
-- Completed HANDOFF entries (keep recent 10)
+**Weekly** (user-triggered via `/housekeeping-weekly`):
+- Archive processed INBOX messages older than 7 days (keep recent 20)
+- Review active handoffs for stale items (>7 days)
+- Quick scan of KB for duplicates
 
-**Monthly** (manual review if needed):
+**Monthly** (user-triggered via `/housekeeping-monthly`):
+- Archive processed INBOX messages older than 30 days
+- Archive completed handoffs older than 90 days or beyond top 10
 - Consolidate similar KB entries
-- Archive outdated KB sections to `KB-archive-YYYY.md`
+- Clean up temporary workspace files
+
+**Quarterly** (user-triggered via `/housekeeping-quarterly`):
+- Strategic review of all KB entries
+- Archive obsolete knowledge to `<agent>-KB-archive-<YYYY>.md`
+- Review instruction files for updates based on learnings
+- Consolidate and organize archive files
+- Generate system health report
+
+**Reference**: See `HOUSEKEEPING-STRATEGY.md` for detailed procedures, templates, and automation recommendations.
 
 ## Priority Levels (Always Use)
 

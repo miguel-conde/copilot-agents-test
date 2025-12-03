@@ -364,8 +364,8 @@ KB files preserve learnings across sessions, compounding agent effectiveness.
 - **Custom Agents Guide**: [Custom Agents](https://code.visualstudio.com/docs/copilot/customization/custom-agents)
 - **Workspace Files**:
   - `AGENTS.md` - Behavioral protocols
-  - `WORKFLOWS.md` - Detailed workflow examples
-  - `QUICK-START.md` - 5-minute onboarding guide
+  - `docs/WORKFLOWS.md` - Detailed workflow examples
+  - `docs/QUICK-START.md` - 5-minute onboarding guide
 
 ---
 

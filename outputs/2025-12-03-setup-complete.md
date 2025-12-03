@@ -9,8 +9,8 @@ Your multi-agent collaboration workspace is ready to use!
 ### 1. Core Documentation
 - ✅ `.github/copilot-instructions.md` - System-wide instructions for all agents
 - ✅ `AGENTS.md` - Detailed file format specifications and examples
-- ✅ `WORKFLOWS.md` - Complete workflow scenarios and examples
-- ✅ `QUICK-START.md` - 5-minute quick start guide
+- ✅ `docs/WORKFLOWS.md` - Complete workflow scenarios and examples
+- ✅ `docs/QUICK-START.md` - 5-minute quick start guide
 - ✅ `README.md` - Updated with system overview
 
 ### 2. Agent Configurations (`.github/agents/`)
@@ -267,14 +267,14 @@ Expected flow: Review (with potential feedback to Writing)
 ### Need more information
 - Check KB files for documented patterns
 - Read AGENTS.md for file format details
-- See WORKFLOWS.md for complete examples
+- See docs/WORKFLOWS.md for complete examples
 
 ## Next Steps
 
 ### 1. Read Documentation
-- **QUICK-START.md** - Quick 5-minute intro
+- **docs/QUICK-START.md** - Quick 5-minute intro
 - **AGENTS.md** - Detailed file formats
-- **WORKFLOWS.md** - Complete workflow examples
+- **docs/WORKFLOWS.md** - Complete workflow examples
 
 ### 2. Try Your First Task
 Start with something simple:
@@ -300,9 +300,12 @@ Try different types of tasks:
 | File | Purpose |
 |------|---------|
 | `README.md` | System overview and introduction |
-| `QUICK-START.md` | 5-minute quick start guide |
+| `docs/QUICK-START.md` | 5-minute quick start guide |
 | `AGENTS.md` | Detailed file formats and specifications |
-| `WORKFLOWS.md` | Complete workflow examples and scenarios |
+| `docs/WORKFLOWS.md` | Complete workflow examples and scenarios |
+| `docs/ARCHITECTURE.md` | System architecture documentation |
+| `docs/DIRECTORY.md` | Complete file structure reference |
+| `docs/history/PROJECT-REQUIREMENTS.md` | Original project requirements |
 | `.github/copilot-instructions.md` | System architecture and collaboration protocol |
 | `.github/agents/*.agent.md` | Individual agent configurations |
 | `.github/agent-state/*-INBOX.md` | Agent message inboxes |

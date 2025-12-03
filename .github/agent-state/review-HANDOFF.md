@@ -2,7 +2,7 @@
 
 ### [2025-12-03] 3I/ATLAS (astronomy) brief — Review Outcome
 **Reviewed Files**:
-- `reports/2025-12-03-3i-atlas-astronomy-brief.md`
+- `outputs/2025-12-03-3i-atlas-astronomy-brief.md`
 
 **Result**: APPROVED. All acceptance criteria met.
 
@@ -21,41 +21,21 @@ Status: Completed
 
 ## Current Handoff
 
-**From**: @writing  
-**Date**: 2025-12-03 17:35  
-**Task**: Review 3I/ATLAS report (provisional framing) for accuracy, links, and clarity
-
-### Context
-@research found no public, official definition of “3I/ATLAS”. The draft uses a provisional framing (Intelligence, Integration, Iteration) with a visible disclaimer, grounded in public ATLAS/CERN computing references (ATLAS overview, Rucio, PanDA, WLCG). @writing added operational examples and a figures callout, and prepared a README summary snippet.
-
-### Files Created/Modified
-- `reports/2025-12-03-3i-atlas-report.md` (updated)
-
-### Acceptance Criteria
-1. ✅ Provisional-definition disclaimer is present and unambiguous.
-2. ✅ All hyperlinks resolve or are annotated if temporarily unavailable.
-3. ✅ Quotes under each citation accurately reflect the source text.
-4. ✅ “How This Applies Operationally” section is practical and non-speculative.
-5. ✅ “Figures (Suggested)” callout is present and reasonable.
-6. ✅ Writing is clear, neutral, and consistent with repo style.
-7. ✅ README summary snippet is suitable for inclusion.
-
-### Review Focus Areas
-- **Accuracy**: Confirm the provisional framing is appropriately caveated; verify that operational examples are grounded in cited systems (Rucio, PanDA, WLCG).
-- **Links/Quotes**: Validate all links and that the brief quotes correspond to each source.
-- **Clarity**: Ensure the executive summary and structure are scannable for external readers.
-
-### Reference Materials
-- Report: `reports/2025-12-03-3i-atlas-report.md`
-- Research notes: `.github/agent-state/research-KB.md` → “3I/ATLAS — Definitions and Sources (2025-12-03)”
-- Style reference: `reports/2025-12-03-copilot-vscode-report.md`
-
-### Next Steps
-If approved: confirm in `writing-INBOX.md`. If changes needed: reply in `writing-INBOX.md` with specific file:line references and priority levels.
+_No active handoff. Check INBOX for new tasks or wait for assignment._
 
 ---
 
 ## Completed Handoffs
+
+### 2025-12-03 — Review MCP Server Guide (Completed)
+**From**: @writing
+**Completed**: 2025-12-03 16:25
+**Task**: Review the new guide for creating local MCP servers
+**Outcome**: ✅ Approved. The guide is technically accurate, the code is correct, and the explanations are clear. All links were verified. No revisions needed.
+**Files Reviewed**:
+- `outputs/2025-12-03-local-mcp-server-guide.md`
+
+---
 
 ### 2025-12-03 — Review 3I/ATLAS report (Completed)
 
@@ -66,7 +46,7 @@ If approved: confirm in `writing-INBOX.md`. If changes needed: reply in `writing
 **Outcome**: ✅ Approved. Disclaimer clear; links and quotes formatted; operational examples grounded; figures callout present; README summary suitable.
 
 **Files Reviewed**:
-- `reports/2025-12-03-3i-atlas-report.md`
+- `outputs/2025-12-03-3i-atlas-report.md`
 
 **Notes**:
 - Optional enhancement: add vetted HL‑LHC public overview link in Sources when available

@@ -14,56 +14,92 @@ This file provides format specifications for agent KB files used in the multi-ag
 
 ## File Purpose
 
-KB (Knowledge Base) files store persistent learning, patterns, decisions, and observations for each agent. They serve as the agent's long-term memory, capturing lessons learned, technical decisions, useful patterns, and common pitfalls discovered during work.
+KB (Knowledge Base) files store **workflow lessons learned and user preferences ONLY**. They serve as the agent's long-term memory for improving collaboration patterns and respecting user constraints.
 
-**Key Principle**: KB entries are permanent. Never delete, only archive.
+**Key Principle**: KB is for lessons that improve how we work, not what we research. Project-specific research findings belong in reports or completed handoffs.
+
+**What Belongs in KB**:
+- Lessons about collaboration and workflow
+- User preferences and constraints
+- Patterns that improve agent performance
+- Common mistakes in the workflow and how to avoid them
+- Quality standards discovered through feedback
+
+**What Does NOT Belong in KB**:
+- Project-specific research findings (→ use reports or completed handoffs)
+- Temporary work notes (→ use NOTEPAD)
+- One-time technical decisions (→ unless they reveal a reusable pattern)
+
+**Archive Principle**: Never delete entries, only archive to `<agent>-KB-archive-YYYY.md` if obsolete.
 
 ## Required File Structure
 
 ```markdown
 # <Agent Name> Knowledge Base
 
-## Learned Lessons
+## User Preferences
 
-### YYYY-MM-DD: <Lesson Title>
-<Description of what was learned>
+### YYYY-MM-DD: <Preference Category>
+<Description of user preference or constraint>
 
-**Context**: <Situation or task where lesson was learned>  
-**Outcome**: <Result or impact of applying the lesson>  
-**Related**: <Links to files, other KB entries, or external resources>
+**Type**: <Communication Style / Tool Preference / Workflow Constraint / Format Preference>  
+**Context**: <When this preference was expressed>  
+**Application**: <How to apply this preference in work>  
+**Examples**: <Specific examples of applying the preference>
 
 ---
 
-## Patterns & Conventions
+## Workflow Lessons
 
-### <Pattern Name>
-<Description of the pattern or convention>
+### YYYY-MM-DD: <Lesson Title>
+<Description of what was learned about workflow or collaboration>
 
-```<language>
-<Code example or template>
-```
+**Context**: <Situation where lesson was learned>  
+**Outcome**: <Result of applying the lesson>  
+**Pattern**: <Reusable pattern derived from this lesson>  
+**Related**: <Links to other KB entries or references>
 
-**When to Use**: <Situations where this pattern applies>  
-**Rationale**: <Why this pattern is preferred>  
+---
+
+## Quality Standards
+
+### <Standard Category>
+<Description of quality standard or validation approach>
+
+**Criteria**: <Specific quality criteria>  
+**Validation**: <How to validate this standard>  
+**Feedback Source**: <Where this standard came from>  
 **Last Updated**: YYYY-MM-DD
 
 ---
 
-## Decisions Log
+## Technical Patterns
 
-### YYYY-MM-DD: <Decision Title>
-**Decision**: <What was decided>  
-**Rationale**: <Why this decision was made>  
-**Alternatives Considered**: <Other options that were evaluated>  
-**Trade-offs**: <Pros and cons of the decision>  
-**Status**: <Approved/Implemented/Under Review/Deprecated>  
-**Impact**: <How this affects the project>
+### <Pattern Name> (Workflow-Relevant Only)
+<Description of reusable workflow pattern>
+
+**When to Use**: <Situations where this pattern applies>  
+**Steps**: <How to apply the pattern>  
+**Rationale**: <Why this pattern improves workflow>  
+**Last Updated**: YYYY-MM-DD
+
+---
+
+## Anti-Patterns
+
+### <Anti-Pattern Name>
+<Description of what to avoid in workflow>
+
+**Problem**: <What goes wrong>  
+**Better Approach**: <What to do instead>  
+**Example**: <Specific instance>  
+**Last Updated**: YYYY-MM-DD
 
 ---
 
 ## Quick Reference
 
-### <Category Name>
+### <Category Name> (Workflow Commands/Shortcuts Only)
 - <Quick reference item>
 - <Quick reference item>
 
@@ -71,11 +107,11 @@ KB (Knowledge Base) files store persistent learning, patterns, decisions, and ob
 
 ## Notes & Observations
 
-### <Topic or Theme>
-<Informal notes, observations, or insights>
+### <Topic or Theme> (Workflow-Related Only)
+<Informal observations about workflow patterns or collaboration>
 
 **Date**: YYYY-MM-DD  
-**Relevance**: <Why this is worth noting>
+**Relevance**: <Why this improves workflow>
 
 ---
 
@@ -85,189 +121,265 @@ KB (Knowledge Base) files store persistent learning, patterns, decisions, and ob
 
 ## KB Section Guidelines
 
-### 1. Learned Lessons
-**Purpose**: Document specific learnings from completed work
+### 1. User Preferences
+**Purpose**: Document explicit user preferences and constraints for all work
 
 **When to Add**:
-- After solving a complex problem
-- When discovering a non-obvious solution
-- After making a mistake and learning from it
-- When receiving valuable feedback
+- User expresses a communication style preference
+- User specifies tool or technology preferences
+- User describes workflow constraints or requirements
+- User provides explicit guidance on approach
 
 **Entry Requirements**:
 - Date in title (YYYY-MM-DD format)
-- Clear, descriptive lesson title
-- Context explaining the situation
-- Outcome describing the result
-- Related links or references
+- Clear preference category
+- Type classification (Communication/Tool/Workflow/Format)
+- Context when expressed
+- How to apply the preference
+- Specific examples
 
 **Example**:
 ```markdown
-### 2025-12-03: API Documentation Best Practices
-When documenting REST APIs, always include curl examples that users 
-can copy and paste directly. Also document both success AND error responses 
-with actual example data.
+### 2025-12-03: Communication Style Preference
+User prefers direct, concise communication without unnecessary pleasantries 
+or verbose explanations. Focus on facts and actionable next steps.
 
-**Context**: Documented user service API and received feedback that examples 
-were too abstract and not immediately usable.
-
-**Outcome**: After adding curl examples and real response data, developer 
-questions about the API decreased by ~60%.
-
-**Related**: `docs/api/user-service.md`, writing-KB.md "Documentation Standards"
+**Type**: Communication Style  
+**Context**: User feedback after several exchanges where responses were too long  
+**Application**: Keep responses focused, use bullet points, skip phrases like 
+"I hope this helps" or "Let me know if you have questions"  
+**Examples**: 
+- Good: "Updated file. Next: test the changes."
+- Bad: "I've gone ahead and updated the file for you! I really hope this 
+  helps solve your problem. Please let me know if you have any questions or 
+  if there's anything else I can help with!"
 
 ---
 ```
 
-### 2. Patterns & Conventions
-**Purpose**: Reusable templates, code patterns, and established conventions
+### 2. Workflow Lessons
+**Purpose**: Document learnings about collaboration patterns and workflow improvements
 
 **When to Add**:
-- When establishing a new project pattern
-- After creating a useful code template
-- When documenting a convention to follow
-- After discovering an anti-pattern to avoid
+- After discovering better collaboration approach
+- When a workflow pattern succeeds or fails
+- After receiving feedback about process
+- When identifying process bottlenecks
 
 **Entry Requirements**:
-- Clear pattern name
-- Description of the pattern
-- Code example or template
-- When to use (applicability)
-- Rationale for the pattern
+- Date in title (YYYY-MM-DD format)
+- Clear lesson title focused on workflow
+- Context explaining situation
+- Outcome of applying the lesson
+- Reusable pattern derived
+- Related links
+
+**Example**:
+```markdown
+### 2025-12-03: Always Check INBOX Before Starting New Work
+When beginning a session, checking INBOX first prevents working on stale 
+assumptions or missing important context updates from other agents.
+
+**Context**: Started work on task without checking INBOX, later discovered 
+requirements had changed via message from @research  
+**Outcome**: Had to redo 30 minutes of work. Now check INBOX at session start.  
+**Pattern**: Session init checklist: 1) Check INBOX, 2) Check HANDOFF, 
+3) Review KB for relevant lessons, 4) Begin work  
+**Related**: AGENTS.md "Session Initialization"
+
+---
+```
+
+### 3. Quality Standards
+**Purpose**: Document quality criteria and validation approaches discovered through work
+
+**When to Add**:
+- After receiving quality-related feedback
+- When discovering effective validation approach
+- After catching issues through specific checks
+- When establishing new quality bar
+
+**Entry Requirements**:
+- Standard category name
+- Specific quality criteria
+- Validation method
+- Feedback source
 - Last updated date
 
 **Example**:
 ```markdown
-### Error Response Format
-All API errors should follow this consistent JSON structure:
+### Code Example Validation
+All code examples in documentation must be tested before handoff to ensure 
+they execute without errors.
 
-```json
-{
-  "error": {
-    "code": "ERROR_CODE",
-    "message": "Human-readable error message",
-    "details": {
-      "field": "additional context"
-    },
-    "timestamp": "2025-12-03T14:30:00Z",
-    "request_id": "uuid-v4"
-  }
-}
-```
+**Criteria**: 
+- Code runs without syntax errors
+- Code produces expected output
+- All imports are included
+- Code is self-contained (no hidden dependencies)
 
-**When to Use**: All REST API error responses  
-**Rationale**: Consistent error handling across all services makes client 
-integration easier and improves debugging  
+**Validation**: 
+1. Copy code example to test file
+2. Run with appropriate interpreter
+3. Verify output matches documentation
+4. Check for any warnings or deprecations
+
+**Feedback Source**: @review feedback after finding broken examples in user docs  
 **Last Updated**: 2025-12-03
 
 ---
 ```
 
-### 3. Decisions Log
-**Purpose**: Track important technical decisions with rationale
+### 4. Technical Patterns
+**Purpose**: Document reusable workflow patterns for approaching work (NOT project code patterns)
 
 **When to Add**:
-- After making a significant technical choice
-- When selecting between competing approaches
-- After architectural decisions
-- When deprecating existing approaches
+- After discovering effective workflow approach
+- When establishing tool usage pattern
+- After finding efficient way to collaborate
+- When documenting reusable process
 
 **Entry Requirements**:
-- Date in title
-- Clear decision statement
-- Rationale explaining why
-- Alternatives that were considered
-- Trade-offs (pros and cons)
-- Current status
-- Impact on project
+- Clear pattern name
+- Description focused on workflow
+- When to use (applicability)
+- Steps to apply
+- Rationale
+- Last updated date
 
 **Example**:
 ```markdown
-### 2025-12-03: Chose Fastify over Express
-**Decision**: Migrate from Express to Fastify framework  
+### Parallel Research Gathering
+When research requires checking multiple independent sources, use parallel 
+tool calls to gather information faster, then synthesize results.
 
-**Rationale**:
-- 2x faster request handling in benchmarks
-- Superior TypeScript support out of the box
-- Built-in schema validation with JSON Schema
-- Modern async/await patterns throughout
-- Better plugin architecture
+**When to Use**: Research tasks with 3+ independent information sources  
+**Steps**:
+1. Identify all independent sources needed
+2. Make parallel fetch_webpage or github_repo calls
+3. Review all results together
+4. Synthesize findings into coherent analysis
 
-**Alternatives Considered**:
-- Express 5 (in beta, limited improvements)
-- Koa (good but smaller ecosystem)
-- Hapi (too heavyweight for our needs)
-
-**Trade-offs**:
-- Pros: Performance, TypeScript, modern patterns
-- Cons: Migration effort (~2 weeks), team learning curve, smaller community
-
-**Status**: Approved, implementation scheduled for Q1 2026  
-
-**Impact**: All new API endpoints will use Fastify. Express services migrate 
-gradually during maintenance cycles.
+**Rationale**: Reduces research time by ~50% compared to sequential fetching, 
+improves thoroughness by seeing all information before drawing conclusions  
+**Last Updated**: 2025-12-03
 
 ---
 ```
 
-### 4. Quick Reference
-**Purpose**: Fast lookup for common commands, files, or patterns
+### 5. Anti-Patterns
+**Purpose**: Document workflow mistakes to avoid
 
 **When to Add**:
-- When you look up the same thing repeatedly
-- For frequently used commands or paths
-- For common file locations
-- For key configuration values
+- After making workflow mistake
+- When identifying collaboration blockers
+- After discovering inefficient approach
+- When receiving feedback about process issues
 
 **Entry Requirements**:
-- Clear category names
-- Concise bullet points
-- Accurate information
-- Regular updates
+- Clear anti-pattern name
+- Problem description
+- Better approach
+- Specific example
+- Last updated date
 
 **Example**:
 ```markdown
-## Quick Reference
+### Starting Work Without Context Gathering
+Don't start writing code or documentation before fully understanding 
+requirements and gathering all relevant context.
 
-### Common Commands
-- Build: `npm run build`
-- Test: `npm test -- --coverage`
-- Lint: `npm run lint -- --fix`
-- Dev server: `npm run dev` (port 3000)
-- DB migrate: `npm run db:migrate`
+**Problem**: Leads to rework, misaligned deliverables, wasted time  
+**Better Approach**: 
+1. Read full handoff including acceptance criteria
+2. Gather all referenced materials
+3. Ask clarifying questions if needed
+4. Create outline/plan before executing
 
-### Key Files
-- API routes: `src/api/`
-- Database models: `src/models/`
-- Configuration: `config/`
-- Documentation: `docs/`
-- Tests: `tests/`
-
-### Environment Variables
-- `DATABASE_URL`: PostgreSQL connection string
-- `REDIS_URL`: Redis connection string
-- `JWT_SECRET`: Token signing key (32+ chars)
-- `NODE_ENV`: development|staging|production
+**Example**: Started writing API docs without reading research findings about 
+user needs. Had to completely rewrite after realizing wrong focus.  
+**Last Updated**: 2025-12-03
 
 ---
 ```
 
-### 5. Notes & Observations
-**Purpose**: Informal insights, observations, or reminders
+### 6. Quick Reference
+**Purpose**: Workflow commands, shortcuts, and frequently used patterns
 
 **When to Add**:
-- When noticing patterns in collaboration
-- For observations about the project
-- When you have insights to record
-- For reminders to yourself
+- After discovering useful workflow command
+- When establishing shortcut or alias
+- After documenting frequently used pattern
+- When creating workflow template
 
 **Entry Requirements**:
-- Clear topic or theme
-- Date stamp
-- Relevance explanation
-- Informal, conversational tone OK
+- Category name
+- List of quick reference items
+- Focus on workflow, not project code
 
 **Example**:
+```markdown
+### Git Workflow Commands
+- Check branch status before handoff: `git status && git diff`
+- Get timestamp for INBOX: `date '+%Y-%m-%d %H:%M:%S'`
+- Count lines in file: `wc -l <file>`
+- Search across KB files: `grep -r "pattern" .github/agent-state/*-KB.md`
+
+---
+```
+
+### 7. Notes & Observations
+**Purpose**: Informal observations about workflow patterns
+
+**When to Add**:
+- After noticing workflow pattern
+- When observing collaboration dynamics
+- After informal discovery about process
+- When noting workflow context
+
+**Entry Requirements**:
+- Topic or theme (workflow-related)
+- Informal description
+- Date
+- Relevance to workflow
+
+**Example**:
+```markdown
+### Handoff Completeness Correlation
+Noticed that handoffs with explicit acceptance criteria (checkboxes) get 
+completed correctly ~90% of time, while vague handoffs often require 
+clarification loops.
+
+**Date**: 2025-12-03  
+**Relevance**: When creating handoffs, always include specific acceptance 
+criteria as checkboxes to improve success rate
+
+---
+```
+
+## Best Practices
+
+### What Makes a Good KB Entry
+
+**DO**:
+- Focus on workflow lessons and user preferences
+- Be specific with examples
+- Include context and rationale
+- Date all entries
+- Link to related entries
+- Keep entries focused and scannable
+- Update when patterns evolve
+- Document WHY, not just WHAT
+
+**DON'T**:
+- Document project research findings (→ use reports or completed handoffs)
+- Include temporary notes (→ use NOTEPAD)
+- Make vague observations without examples
+- Duplicate information across sections
+- Delete entries (archive instead)
+- Mix different topics in one entry
+- Forget to update timestamps
+- Document one-time technical decisions unless they reveal reusable patterns
 ```markdown
 ## Notes & Observations
 
@@ -318,77 +430,96 @@ drops below 70%, we see more regression issues.
 
 ## Writing Effective KB Entries
 
-### Learned Lessons - Template
+### User Preferences - Template
 ```markdown
-### YYYY-MM-DD: [Clear, descriptive title]
-[What you learned - 2-3 sentences]
+### YYYY-MM-DD: [Preference Category]
+[Description of user preference or constraint]
+
+**Type**: [Communication Style / Tool Preference / Workflow Constraint / Format Preference]  
+**Context**: [When this preference was expressed]  
+**Application**: [How to apply this preference in work]  
+**Examples**: [Specific examples of applying the preference]
+```
+
+### Workflow Lessons - Template
+```markdown
+### YYYY-MM-DD: [Clear, descriptive title about workflow]
+[What you learned about collaboration or workflow - 2-3 sentences]
 
 **Context**: [Where/when/why this lesson was learned]  
 **Outcome**: [What resulted from applying this lesson]  
-**Related**: [Links to files, other entries, or resources]
+**Pattern**: [Reusable pattern derived from this lesson]  
+**Related**: [Links to other KB entries or references]
 ```
 
-### Patterns & Conventions - Template
+### Quality Standards - Template
 ```markdown
-### [Pattern Name]
-[Description of pattern - 2-3 sentences]
+### [Standard Category]
+[Description of quality standard or validation approach]
 
-```[language]
-[Code example]
-```
-
-**When to Use**: [Situations where pattern applies]  
-**Rationale**: [Why this pattern is preferred]  
+**Criteria**: [Specific quality criteria]  
+**Validation**: [How to validate this standard]  
+**Feedback Source**: [Where this standard came from]  
 **Last Updated**: YYYY-MM-DD
 ```
 
-### Decisions Log - Template
+### Technical Patterns - Template (Workflow-Relevant Only)
 ```markdown
-### YYYY-MM-DD: [Decision Title]
-**Decision**: [What was decided]  
-**Rationale**: [Why - bullet points OK]  
-**Alternatives Considered**: [Other options]  
-**Trade-offs**: [Pros and cons]  
-**Status**: [Approved/Implemented/Under Review/Deprecated]  
-**Impact**: [Effect on project]
+### [Pattern Name]
+[Description of reusable workflow pattern - 2-3 sentences]
+
+**When to Use**: [Situations where pattern applies]  
+**Steps**: [How to apply the pattern]  
+**Rationale**: [Why this pattern improves workflow]  
+**Last Updated**: YYYY-MM-DD
+```
+
+### Anti-Patterns - Template
+```markdown
+### [Anti-Pattern Name]
+[What to avoid in workflow]
+
+**Problem**: [What goes wrong]  
+**Better Approach**: [What to do instead]  
+**Example**: [Specific instance]  
+**Last Updated**: YYYY-MM-DD
 ```
 
 ## KB Maintenance
 
 ### After Every Session
-- Add new lessons learned
-- Update patterns if discovered improvements
-- Add quick reference items if looked up repeatedly
-- Record any significant observations
+- Add user preferences if expressed
+- Add workflow lessons learned
+- Update quality standards from feedback
+- Record workflow observations
 
 ### Weekly Review
 - Update "Last Updated" date at bottom
 - Update entry count
 - Review recent entries for consolidation opportunities
-- Update status of decisions (if changed)
+- Check if any patterns need updating
 
 ### Monthly Review
-- Consolidate similar entries
+- Consolidate similar workflow lessons
 - Update patterns that have evolved
-- Archive deprecated decisions
-- Review quick reference for accuracy
+- Review anti-patterns for accuracy
+- Organize user preferences by category
 
 ### Archive Policy
 **When to Archive**:
-- Decisions marked as deprecated for >6 months
-- Patterns no longer used in the project
-- Information that is outdated or superseded
+- Patterns no longer relevant to workflow
+- Obsolete workflow lessons (process changed)
+- Outdated quality standards (superseded)
 
 **How to Archive**:
 - Move to `<agent>-KB-archive-YYYY.md`
 - Include note about why archived
-- Keep reference in main KB if still relevant historically
+- Keep reference in main KB if historically relevant
 
 **Never Archive**:
-- Active lessons (learned in last 6 months)
-- Current patterns and conventions
-- Active or implemented decisions
-- Quick reference entries still in use
+- Current user preferences
+- Active workflow lessons (last 6 months)
+- Quality standards still in use
 
 ## KB Quality Checklist
 
@@ -398,32 +529,47 @@ Before adding a KB entry, verify:
 - [ ] Sufficient context provided
 - [ ] Outcome or impact stated
 - [ ] Related resources linked
-- [ ] Code examples are correct
+- [ ] Entry is about WORKFLOW or USER PREFERENCES (not project research)
 - [ ] Rationale is explained
 - [ ] Proper section chosen
 - [ ] "Last Updated" date current
+- [ ] Examples provided where helpful
 
 ## Integration with Other Files
 
 ### KB → INBOX
 Reference KB entries in INBOX messages to provide context:
 ```markdown
-See research-KB.md section "API Best Practices 2025-12-03" for details.
+See research-KB.md section "Workflow Lessons > Effective Research Patterns 2025-12-03" for details.
 ```
 
 ### KB → HANDOFF
 Point to KB sections in handoff reference materials:
 ```markdown
 ### Reference Materials
-- research-KB.md section "Caching Analysis 2025-12-03"
+- research-KB.md "User Preferences > Communication Style"
 ```
 
 ### HANDOFF → KB
-After completing handoffs, add lessons to KB:
+After completing handoffs, add workflow lessons to KB:
 ```markdown
 ### 2025-12-03: Effective Handoff Structure
 Clear acceptance criteria reduce revision cycles by ~40%.
 
 **Context**: Completed 10 handoffs, tracked revision requests  
-**Outcome**: Handoffs with checkboxes needed fewer clarifications
+**Outcome**: Handoffs with checkboxes needed fewer clarifications  
+**Pattern**: Always use checkboxes for acceptance criteria in handoffs  
+**Related**: AGENTS.md "HANDOFF Files"
+```
+
+### User Feedback → KB
+When user expresses preferences, document immediately:
+```markdown
+### 2025-12-03: Testing Approach Preference
+User prefers pytest with fixtures over unittest.
+
+**Type**: Tool Preference  
+**Context**: User feedback during test review  
+**Application**: Use pytest for all new Python tests, include fixtures for common setup  
+**Examples**: See `tests/` directory for reference implementation
 ```

@@ -80,9 +80,19 @@ Three specialized agents collaborate to handle research, implementation, and qua
     ├── review-HANDOFF.md
     └── review-KB.md
 
+docs/                                 # Reference documentation
+├── WORKFLOWS.md                      # Workflow examples
+├── QUICK-START.md                    # Quick start guide
+├── ARCHITECTURE.md                   # System architecture
+├── DIRECTORY.md                      # Complete file structure
+└── history/
+    └── PROJECT-REQUIREMENTS.md       # Original requirements
+
+outputs/                              # Agent deliverables for users
+└── YYYY-MM-DD-topic-type.md          # Reports, guides, briefs, status
+
 AGENTS.md                             # Communication details
-WORKFLOWS.md                          # Workflow examples
-QUICK-START.md                        # Quick start guide
+HOUSEKEEPING-STRATEGY.md              # Maintenance procedures
 ```
 
 ## Prompt Files
@@ -128,7 +138,7 @@ Result: High-quality, validated documentation created through agent collaboratio
 
 ## Getting Started
 
-See **[QUICK-START.md](QUICK-START.md)** for a 5-minute introduction.
+See **[QUICK-START.md](docs/QUICK-START.md)** for a 5-minute introduction.
 
 Try your first collaboration:
 ```

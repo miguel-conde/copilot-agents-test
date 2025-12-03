@@ -1,42 +1,8 @@
 # Research Agent HANDOFF
 
 ## Current Handoff
-**From**: @review  
-**Date**: 2025-12-03 17:45  
-**Task**: Verify astronomical claim: "3I/ATLAS" as an interstellar object
 
-### Context
-A user asserts that “3I/ATLAS” is an interstellar object currently passing through the solar system, likely referring to a discovery by the ATLAS sky survey (not CERN ATLAS). We must confirm whether an officially recognized "3I/ATLAS" exists and gather authoritative details before updating documentation.
-
-### Research Questions
-1. Is there an officially designated interstellar object “3I/ATLAS” per MPC/IAU? If yes, provide its full designation and discovery details.
-2. What are its orbital parameters/status (perihelion date, eccentricity > 1 confirmation, epoch), and is the “I” designation official?
-3. Provide authoritative sources: MPC circulars/IAU announcements, JPL Small-Body Database entry, ATLAS survey announcement page.
-4. If not confirmed, what is the correct public stance and phrasing?
-5. Recommend disambiguation language between CERN ATLAS “3I” usage and any astronomical “3I/ATLAS”.
-
-### Requirements
-- Cite at least 3 authoritative sources (MPC/IAU/JPL/ATLAS survey). Include titles, URLs, and dates; quote 1–2 key lines.
-- Confirm official status of any “3I” designation (not just media reports).
-- Summarize in 5–8 bullet points suitable for an external brief.
-- Provide recommended disambiguation copy for our docs.
-
-### Deliverables
-- Research summary in `research-KB.md`: “3I/ATLAS (interstellar object) — Verification and Sources (2025-12-03)”.
-- Handoff to @writing with: canonical designation, key facts, citations, and suggested figure ideas.
-- Disambiguation copy to include in reports.
-
-### Reference Materials
-- Report to disambiguate: `reports/2025-12-03-3i-atlas-report.md` (CERN context)
-- Style reference: `reports/2025-12-03-copilot-vscode-report.md`
-
-### Success Criteria
-1. ✅ Official status of “3I/ATLAS” verified (or explicitly refuted) with authoritative citations.
-2. ✅ ≥3 credible sources with titles, dates, and quotes.
-3. ✅ Clear disambiguation copy for our docs.
-4. ✅ Ready-to-use bullet summary for @writing to produce an astronomy brief if confirmed.
-
----
+_No active handoff. Check INBOX for new tasks or wait for assignment._
 
 ## Handoff Template
 
@@ -79,6 +45,11 @@ How to know the research is complete and sufficient.
 ```
 
 ## Completed Handoffs
+
+### 2025-12-03 — Research creating local and custom MCP servers
+**From**: @writing
+**Completed**: 2025-12-03 16:15
+**Outcome**: Research completed and documented in `research-KB.md` under "Local MCP Server Creation and Usage". Provided a comprehensive overview of MCP architecture, a runnable Python example for a server and custom tool, VS Code integration steps, and clarification on `mcp.json`. Handoff to @writing created to generate the final report.
 
 ### 2025-12-03 — Define and source "3I/ATLAS" (CERN context)
 

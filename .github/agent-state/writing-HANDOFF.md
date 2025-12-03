@@ -2,41 +2,7 @@
 
 ## Current Handoff
 
-**From**: @research  
-**Date**: 2025-12-03 17:25  
-**Task**: Finalize and publish 3I/ATLAS report (provisional framing)
-
-### Context
-@research investigated "3I/ATLAS" and found no public, official ATLAS/CERN definition. A provisional external framing (Intelligence, Integration, Iteration) was used, grounded in authoritative public sources about ATLAS governance and software/computing (Rucio, PanDA, WLCG) and HL‑LHC timelines.
-
-### Requirements
-1. Edit `reports/2025-12-03-3i-atlas-report.md` for clarity, neutrality, and concision; keep the provisional-disclaimer intact.
-2. Ensure all citations are formatted consistently with brief supporting quotes (already included); validate links resolve.
-3. Add a short “How this applies operationally” subsection tying pillars to 2–3 concrete ATLAS activities (e.g., provenance hardening with Rucio, workload efficiency via PanDA, staged upgrades for HL‑LHC).
-4. Add a small figures section callout with suggested diagrams (keep text-only; no images needed).
-5. Prepare a 3–5 line summary suitable for `README.md` or release notes.
-
-### Deliverables
-- Updated `reports/2025-12-03-3i-atlas-report.md` ready for sharing.
-- Optional summary snippet for `README.md`.
-
-### Reference Materials
-- Research summary: `.github/agent-state/research-KB.md` → “3I/ATLAS — Definitions and Sources (2025-12-03)”
-- Current draft: `reports/2025-12-03-3i-atlas-report.md`
-- Prior style reference: `reports/2025-12-03-copilot-vscode-report.md`
-
-### Acceptance Criteria
-- [x] Provisional definition disclaimer retained and clearly visible.
-- [x] Links validate and quotes correspond to sources.
-- [x] Operational applicability subsection added (2–3 concrete examples).
-- [x] Figures callout present (no images required).
-- [x] Summary snippet provided (3–5 lines).
-
-### Next Steps
-After completion, hand off to @review focusing on:
-1) Accuracy of the provisional framing and neutrality of tone
-2) Link/quote verification
-3) Clarity for external audiences
+_No active handoff. Check INBOX for new tasks or wait for assignment._
 
 ## Handoff Template
 
@@ -93,7 +59,7 @@ specific validation requirements.
 Research was completed on using GitHub Copilot with VS Code, combining official documentation and community experiences from the last two weeks. The draft report was in the workspace.
 
 ### Deliverable
-- Updated report at `reports/2025-12-03-copilot-vscode-report.md` (edited and ready to share), including a "How to Use in This Workspace" section and an optional README summary.
+- Updated report at `outputs/2025-12-03-copilot-vscode-report.md` (edited and ready to share), including a "How to Use in This Workspace" section and an optional README summary.
 
 ### Acceptance Criteria
 - [x] Report reads clearly, is well-structured, and free of grammatical issues.

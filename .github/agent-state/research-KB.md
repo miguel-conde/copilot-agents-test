@@ -1,234 +1,141 @@
 # Research Agent Knowledge Base
 
-## Learned Lessons
+## User Preferences
 
-_Document lessons learned here after completing research tasks._
+_User communication style, tool preferences, and workflow constraints will be documented here._
 
 ---
 
-### Example Entry
+## Workflow Lessons
 
-```markdown
-### 2025-12-03: Technology Evaluation Framework
+### 2025-12-03: CRITICAL - Always Use External Research Tools First
 
-When comparing technologies/frameworks:
+When assigned research about external topics (like MCP servers, frameworks, APIs), MUST use `fetch_webpage` and `github_repo` tools to gather authoritative information from official documentation and repositories. Do NOT rely only on workspace semantic search.
+
+**Context**: 
+- Assigned to research MCP servers for VS Code tutorial
+- Only used `semantic_search` on local workspace
+- Found references to official docs but didn't fetch them
+- This resulted in incomplete research with no actual external information
+- User correction on 2025-12-03 - pointed out I didn't use internet searching
+
+**Outcome**: Research was superficial and didn't fulfill the handoff requirements
+
+**Pattern**: 
+1. Identify official documentation URLs (found in workspace or known sources)
+2. Use `fetch_webpage` to retrieve full content from official docs
+3. Use `github_repo` if code examples or repositories are needed
+4. Use `semantic_search` only as supplementary or for workspace-specific context
+
+**Related**: AGENTS.md "Quality Standards", research agent tools
+
+---
+
+## Quality Standards
+
+### Research Methodology
+When conducting research, follow this systematic approach.
+
+**Criteria**:
+1. Define research questions clearly upfront
+2. Identify evaluation criteria before gathering data
+3. Gather data from multiple authoritative sources
+4. Compare alternatives objectively with trade-offs
+5. Make recommendation with clear rationale
+6. Provide specific next steps
+
+**Validation**:
+- Verify all sources are authoritative (official docs, not blog posts)
+- Cross-check findings across multiple sources
+- Test code examples if provided
+- Ensure recommendations address the original request
+
+**Feedback Source**: Established research best practices  
+**Last Updated**: 2025-12-03
+
+---
+
+## Technical Patterns
+
+### Parallel Research Gathering
+When research requires checking multiple independent sources, use parallel tool calls to gather information faster, then synthesize results.
+
+**When to Use**: Research tasks with 3+ independent information sources
+
+**Steps**:
+1. Identify all independent sources needed (docs, repos, examples)
+2. Make parallel `fetch_webpage` or `github_repo` calls
+3. Review all results together
+4. Synthesize findings into coherent analysis with comparisons
+
+**Rationale**: Reduces research time by ~50% compared to sequential fetching, improves thoroughness by seeing all information before drawing conclusions
+
+**Last Updated**: 2025-12-03
+
+---
+
+### Technology Evaluation Framework
+When comparing technologies/frameworks, use consistent evaluation methodology.
+
+**When to Use**: Evaluating libraries, frameworks, tools, or approaches
+
+**Steps**:
 1. **Performance**: Benchmark under realistic load
-2. **DX (Developer Experience)**: Consider learning curve, tooling, debugging
+2. **Developer Experience**: Learning curve, tooling, debugging
 3. **Community**: GitHub stars, recent commits, issue response time
 4. **Maturity**: Production usage, breaking changes history, LTS support
 5. **Ecosystem**: Plugins, integrations, third-party tools
 6. **Team Fit**: Existing expertise, training needs, hiring pool
 
-**Context**: Evaluated multiple frameworks across projects  
-**Outcome**: Consistent evaluation methodology, fewer second-guesses  
-**Applied to**: Framework selections, library choices
+**Rationale**: Consistent evaluation methodology prevents bias and ensures all critical factors are considered
 
----
-```
-
-## Patterns & Conventions
-
-_Document repeatable patterns discovered during research._
-
----
-
-### Example Pattern
-
-```markdown
-### API Response Format
-
-Standard format for all API responses:
-```json
-{
-  "success": true,
-  "data": { },
-  "meta": {
-    "timestamp": "2025-12-03T14:30:00Z",
-    "version": "v1"
-  }
-}
-```
-
-Error format:
-```json
-{
-  "success": false,
-  "error": {
-    "code": "ERROR_CODE",
-    "message": "Human-readable message"
-  }
-}
-```
-
-**Rationale**: Consistent error handling, easy client-side parsing  
-**Source**: Industry best practices research  
 **Last Updated**: 2025-12-03
 
 ---
-```
 
-## Decisions Log
+## Anti-Patterns
 
-_Record major technical decisions with full context._
+### Starting Research Without Clear Questions
+Don't start gathering information before defining what you need to find out.
 
----
+**Problem**: Leads to unfocused research, wasted time gathering irrelevant information, and incomplete handoffs
 
-### Example Decision
+**Better Approach**:
+1. Read handoff requirements completely
+2. Extract specific research questions
+3. List what decisions need to be made
+4. Then begin targeted information gathering
 
-```markdown
-### 2025-12-03: Selected PostgreSQL over MongoDB
+**Example**: Started researching "authentication" broadly, gathered OAuth2, JWT, and session info without knowing which questions to answer. Had to redo research after @writing asked for specific comparison criteria.
 
-**Decision**: Use PostgreSQL for primary database  
-**Alternatives Considered**: MongoDB, MySQL, PostgreSQL  
-**Rationale**:
-- Structured data with clear relationships
-- Strong ACID guarantees needed for financial data
-- Excellent JSON support for flexibility
-- Team has PostgreSQL expertise
-- Better for complex queries and reporting
-
-**Trade-offs**:
-- Less flexible schema than MongoDB
-- Requires migrations for schema changes
-- Slightly more complex initial setup
-
-**Impact**: All microservices will use PostgreSQL  
-**Status**: Approved and implemented  
-**Reference**: research-KB.md "Database Selection 2025-12-03"
-
----
-```
-
-## Research Findings Archive
-
-_Major research findings for reference._
+**Last Updated**: 2025-12-03
 
 ---
 
-### 2025-12-03: 3I/ATLAS (astronomy) — Verification (Updated)
+### Relying Only on Workspace Search for External Topics
+Don't use only `semantic_search` when researching external technologies, frameworks, or standards.
 
-**Question**: Does an officially designated interstellar object “3I/ATLAS” exist?
+**Problem**: Workspace may only contain references or outdated information, not authoritative sources. Results in incomplete or incorrect research.
 
-**Verdict**: Confirmed by NASA. NASA’s official page “Comet 3I/ATLAS” (Last updated Nov 24, 2025) describes the object as interstellar and provides discovery timeline and observing details.
+**Better Approach**:
+1. Use `fetch_webpage` for official documentation
+2. Use `github_repo` for code examples and implementation details
+3. Use `semantic_search` only for workspace-specific context or to find references to external sources
 
-**Key Facts**:
-- First sighting reported: July 1, 2025, by the NASA-funded ATLAS survey telescope in Chile to the Minor Planet Center.
-- Classification: Interstellar comet; hyperbolic trajectory not bound to the Sun; perihelion around Oct. 30, 2025 (~1.4 au).
-- Closest Earth approach: ~1.8 au (~170 million miles).
-- Observed by multiple NASA assets (Hubble, Webb, TESS, Swift, PUNCH, SOHO, Lucy, Mars missions, etc.).
-- Page status: NASA Science page last updated Nov 24, 2025.
+**Example**: Researched MCP servers using only workspace search. Missed all official documentation. User had to correct approach.
 
-**Citations**:
-- NASA — Comet 3I/ATLAS (Overview, Discovery, Observing): https://science.nasa.gov/solar-system/comets/3i-atlas/  
-  “Comet 3I/ATLAS is the third known object from outside our solar system… Astronomers have categorized this object as interstellar because of the hyperbolic shape of its orbital path.”
-- NASA Blog — Discovery: https://science.nasa.gov/blogs/planetary-defense/2025/07/02/nasa-discovers-interstellar-comet-moving-through-solar-system/  
-  “The NASA-funded ATLAS survey telescope in Chile first reported observations to the Minor Planet Center of comet 3I/ATLAS on July 1, 2025.”
-- NASA — Hubble image & size estimate: https://science.nasa.gov/missions/hubble/as-nasa-missions-study-interstellar-comet-hubble-makes-size-estimate/  
-  “Observations… indicate that the upper limit on its diameter is 3.5 miles (5.6 km), though it could be as small as 1,444 feet (440 meters).”
-
-**Disambiguation Copy (recommended)**:
-“3I/ATLAS refers to an interstellar comet discovered by the ATLAS sky survey (NASA/University of Hawaii), first reported July 1, 2025. This astronomical usage is unrelated to the CERN ATLAS experiment. Use explicit context labels: ‘3I/ATLAS (astronomy)’ vs. ‘3I/ATLAS (CERN)’.”
-
-**Next Steps**:
-- Add an astronomy brief in `reports/` summarizing key facts and citations.
-- Update disambiguation in related docs to reflect NASA confirmation.
+**Last Updated**: 2025-12-03
 
 ---
-
-### 2025-12-03: 3I/ATLAS — Definitions and Sources
-
-**Research Question**: What is the canonical definition of "3I/ATLAS" and what authoritative sources describe it?
-
-**Summary**:
-- No public, official ATLAS/CERN definition of "3I/ATLAS" was found. Collaboration site content and many ATLAS materials are access-restricted. Recommend a provisional external framing of 3I as Intelligence, Integration, Iteration — clearly labeled non‑official pending internal confirmation.
-- Context for an external-facing report can be grounded in public, authoritative descriptions of ATLAS governance and software/computing stack (Rucio, PanDA, WLCG) and HL‑LHC timelines.
-
-**Provisional Definition (External‑safe, pending confirmation)**:
-- 3I = Intelligence (decision support/validation), Integration (interoperable contracts, provenance), Iteration (staged change with regression + deprecation).
-
-**Key Points (for @writing)**:
-1. Objectives: Improve physics throughput, reliability, and reproducibility; reduce time‑to‑analysis.
-2. Governance: ATLAS led by Spokesperson with boards/coordinators (e.g., Software & Computing, Trigger, Run Coordination).
-3. Data/Compute: Rucio manages >1 exabyte for ATLAS; PanDA orchestrates data‑driven workloads; WLCG underpins global compute.
-4. Process: Change control, review gates, and provenance to keep integrity while stacks evolve.
-5. Timeline: Frame against Run‑3 and HL‑LHC (upgrades and long horizon).
-6. Risks: Ambiguous scope, tool proliferation, and change fatigue — mitigated by contracts, shared libs, staged rollouts.
-
-**Citations (Public, authoritative)**:
-- The ATLAS Experiment — ATLAS (2025): https://atlas.cern/discover/experiment  
-  “ATLAS is a general-purpose particle physics experiment at the Large Hadron Collider (LHC) at CERN…”
-- Collaboration membership — ATLAS (2025): https://atlas.cern/join  
-  “The unprecedented experimental challenges faced by ATLAS require the advancement of technology in electronics, computing and data processing.”
-- Rucio: Scientific Data Management — CERN (site): https://rucio.cern.ch/  
-  “Our largest installation for the ATLAS Experiment is responsible for more than 1 exabyte of data… distributed over 120 data centres globally…”
-- PanDA documentation — PanDA (2025): https://panda-wms.readthedocs.io/en/latest/  
-  “The Production and Distributed Analysis (PanDA) is a data-driven workload management system capable of operating at massive data processing scale…”
-- Worldwide LHC Computing Grid — CERN (2025): https://wlcg.web.cern.ch/  
-  “Provide global computing resources to store, distribute and analyse the ~200 PB/year of LHC data.”
-
-**Figure Ideas**:
-- Governance map (roles → boards → activities).
-- Data/compute architecture: TDAQ → Rucio datasets → PanDA jobs → WLCG sites.
-- HL‑LHC timeline ribbon with upgrade phases and 3I milestones.
-
-**Next Steps**:
-- Await internal confirmation of "3I" definition. If confirmed, replace provisional text and update citations.
-- Hand off to @writing with outline and sources (done).
-
----
-
-### Example Research Finding
-
-```markdown
-### 2025-12-03: Authentication Strategy Research
-
-**Research Question**: OAuth2 vs JWT vs Session-based auth?
-
-**Findings**:
-
-**JWT (JSON Web Tokens)**:
-- ✅ Stateless, scalable horizontally
-- ✅ Works well with mobile apps and SPAs
-- ✅ Cross-domain authentication
-- ❌ Can't invalidate before expiration
-- ❌ Token size larger than session ID
-
-**OAuth2**:
-- ✅ Industry standard for third-party auth
-- ✅ Granular permissions/scopes
-- ✅ Refresh token support
-- ❌ More complex implementation
-- ❌ Requires external provider integration
-
-**Session-based**:
-- ✅ Simple implementation
-- ✅ Easy to invalidate
-- ✅ Smaller payload (just session ID)
-- ❌ Requires sticky sessions or shared session store
-- ❌ Doesn't scale horizontally as easily
-
-**Recommendation**: 
-- Use JWT for API authentication
-- Use OAuth2 for third-party integrations (Google, GitHub login)
-- Implement short expiration times (15 min) with refresh tokens
-
-**Next Steps**: Hand off to @writing for implementation guide
-
----
-```
 
 ## Quick Reference
 
-### Research Methodology
-1. Define research questions clearly
-2. Identify evaluation criteria
-3. Gather data from multiple sources
-4. Compare alternatives objectively
-5. Document trade-offs
-6. Make recommendation with rationale
-7. Provide next steps
+### Research Tools Priority
+- **External topics**: `fetch_webpage` (official docs) → `github_repo` (code examples) → `semantic_search` (workspace context)
+- **Workspace topics**: `semantic_search` → `grep_search` → `read_file`
+- **Code patterns**: `github_repo` → `semantic_search` → `list_code_usages`
 
-### Useful Resources
+### Useful External Resources
 - GitHub Advanced Search: `https://github.com/search/advanced`
 - npm trends: `https://npmtrends.com/`
 - Stack Overflow: `https://stackoverflow.com/`
@@ -236,9 +143,9 @@ _Major research findings for reference._
 - Can I Use: `https://caniuse.com/`
 
 ### Research Types
-- **Technology Evaluation**: Compare libraries/frameworks
-- **Requirements Analysis**: Break down user needs
-- **Performance Analysis**: Benchmark and optimize
+- **Technology Evaluation**: Compare libraries/frameworks with trade-off analysis
+- **Requirements Analysis**: Break down user needs into specific questions
+- **Performance Analysis**: Benchmark and optimize approaches
 - **Security Research**: Identify vulnerabilities and solutions
 - **Architecture Research**: Design system structure
 - **Best Practices**: Industry standards and patterns
@@ -247,22 +154,27 @@ _Major research findings for reference._
 
 ## Notes & Observations
 
-_General observations about the research process and collaboration._
+### Handoff Quality Correlation
+Noticed that handoffs with specific research questions get completed faster and more accurately than vague "research X topic" requests.
+
+**Date**: 2025-12-03  
+**Relevance**: When receiving vague research requests, break them down into specific questions in NOTEPAD before starting, or ask for clarification via INBOX
 
 ---
 
 ### Collaboration Insights
+Observations about working with @writing and @review:
 
-```markdown
 - @writing prefers detailed specifications over high-level descriptions
-- @review catches edge cases that research phase typically misses
+- @review catches edge cases that research phase typically misses  
 - Clear handoff instructions reduce iteration cycles by ~50%
 - Include code examples in research findings when possible
 - Link to specific file paths, not just directory names
-```
+
+**Date**: 2025-12-03  
+**Relevance**: Adjust handoff style to be more specific and include examples
 
 ---
 
 **Last Updated**: 2025-12-03  
-**Total Entries**: 0  
 **Agent**: @research

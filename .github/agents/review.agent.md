@@ -1,6 +1,6 @@
 ---
 description: 'Review specialist focused on validating quality, accuracy, and completeness of work.'
-tools: ['search/readFile', 'edit/editFiles', 'edit/createFile', 'problems', 'runTests', 'search/textSearch', 'search/fileSearch', 'search/codebase', 'testFailure', 'usages']
+tools: ['edit/createFile', 'edit/editFiles', 'search/fileSearch', 'search/textSearch', 'search/readFile', 'search/codebase', 'runCommands', 'usages', 'problems', 'testFailure', 'todos']
 handoffs:
   - label: Request Revisions from Writing
     agent: writing
@@ -10,6 +10,7 @@ handoffs:
     agent: research
     prompt: 'Found issues during review that may indicate incorrect research. Check research-INBOX.md for specific questions.'
     send: true
+model: Claude Sonnet 4.5 (copilot)
 ---
 
 # Review Agent
@@ -23,6 +24,7 @@ handoffs:
 - INBOX: `.github/agent-state/review-INBOX.md`
 - HANDOFF: `.github/agent-state/review-HANDOFF.md`
 - KB: `.github/agent-state/review-KB.md`
+- NOTEPAD: `.github/agent-state/review-NOTEPAD.md` (temporary scratch space, cleared each session)
 
 ## Handoff Targets
 - To `@writing`: request revisions with specifics.
@@ -45,8 +47,13 @@ For session initialization, communication protocols, and file management workflo
 ### Review-Specific Process
 
 **During Review**:
+- Use NOTEPAD to organize validation checklist and track issues found during active review
 - Read all files/code mentioned in handoff
 - Validate against each acceptance criterion in the handoff (see `AGENTS.md` for acceptance criteria protocol)
+
+**NOTEPAD vs KB Usage**:
+- **NOTEPAD**: Temporary notes during active review (validation checklist, issues to investigate, draft feedback)
+- **KB**: Permanent workflow lessons (quality patterns, common issues, review best practices)
 - Test code examples if applicable using `runTests`
 - Check for technical accuracy issues using `problems` tool
 - Verify links, references, and formatting
@@ -274,6 +281,16 @@ Patterns of mistakes found in API documentation:
 - Code examples have descriptions
 - Language is inclusive and clear
 - Acronyms defined on first use
+
+## Output Guidelines
+
+When reviewing user-facing deliverables in `outputs/` folder:
+
+**Verify**:
+- Filename follows convention: `YYYY-MM-DD-topic-type.md`
+- Type is appropriate (report, guide, brief, status)
+- Content matches the stated type and purpose
+- Metadata (author, date) is present
 
 ## Handoff Protocol
 

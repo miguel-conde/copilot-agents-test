@@ -29,7 +29,7 @@ Preparing a report on 3I/ATLAS, but "3I" is ambiguous without a canonical defini
 **Action Required**: Provide authoritative definition, scope, target audience, and key references. Suggest a minimal reading list.
 **Priority**: High (blocking precise terminology and citations)
 **References**:
-- Draft location (to be created): `reports/2025-12-03-3i-atlas-report.md`
+- Draft location (to be created): `outputs/2025-12-03-3i-atlas-report.md`
 - Workspace process: `.github/agent-state/research-HANDOFF.md` (handoff to follow)
 
 ---
@@ -49,7 +49,7 @@ A user asserts that “3I/ATLAS” refers to an interstellar object currently pa
 **Action Required**: Provide verified details and citations. If unconfirmed, state so explicitly and suggest wording.
 **Priority**: CRITICAL (blocks corrections across docs)
 **References**: 
-- CERN report (CERN context): `reports/2025-12-03-3i-atlas-report.md`
+- CERN report (CERN context): `outputs/2025-12-03-3i-atlas-report.md`
 
 ---
 

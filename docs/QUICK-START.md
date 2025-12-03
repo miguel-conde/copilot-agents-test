@@ -180,7 +180,7 @@ Update target agent's HANDOFF file, then click handoff button.
     └── review-KB.md                 # Review knowledge
 
 AGENTS.md                            # Detailed file formats
-WORKFLOWS.md                         # Workflow examples
+./WORKFLOWS.md                       # Workflow examples
 ```
 
 ## Tips
@@ -201,7 +201,7 @@ WORKFLOWS.md                         # Workflow examples
 - Check INBOX for error messages
 - Review HANDOFF for current assignments
 - Look in KB for past decisions and patterns
-- See WORKFLOWS.md for detailed examples
+- See ./WORKFLOWS.md for detailed examples
 
 ## Common Commands
 
@@ -248,7 +248,7 @@ Look at agent state files:
 
 1. **Read full documentation**:
    - `AGENTS.md` - File format details and examples
-   - `WORKFLOWS.md` - Complete workflow scenarios
+   - `./WORKFLOWS.md` - Complete workflow scenarios
    - `.github/copilot-instructions.md` - System overview
 
 2. **Try a simple task**:
@@ -269,9 +269,9 @@ Look at agent state files:
 ## Need Help?
 
 - **File formats**: See `AGENTS.md`
-- **Workflow examples**: See `WORKFLOWS.md`
+- **Workflow examples**: See `./WORKFLOWS.md`
 - **Agent roles**: See `.github/copilot-instructions.md`
-- **Troubleshooting**: See `WORKFLOWS.md` troubleshooting section
+- **Troubleshooting**: See `./WORKFLOWS.md` troubleshooting section
 
 ---
 

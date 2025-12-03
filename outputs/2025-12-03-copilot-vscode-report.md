@@ -91,7 +91,7 @@ This report synthesizes official Visual Studio Code documentation and recent com
 - Agents: Use our custom agents in `.github/agents/` (`@research`, `@writing`, `@review`) and follow handoff buttons to move work between them.
 - Instructions: Workspace guidance lives in `.github/copilot-instructions.md` and format specs in `.github/instructions/*.instructions.md` (INBOX, HANDOFF, KB).
 - Communication files: Check `.github/agent-state/<agent>-INBOX.md`, `-HANDOFF.md`, and `-KB.md` to track work and knowledge.
-- Docs: `README.md`, `QUICK-START.md`, and `WORKFLOWS.md` explain flows and examples.
+- Docs: `README.md`, `docs/QUICK-START.md`, and `docs/WORKFLOWS.md` explain flows and examples.
 
 ## Quick Tips
 - Shortcuts: Chat `Ctrl+Alt+I`, Inline Chat `Ctrl+I`, `/` commands.

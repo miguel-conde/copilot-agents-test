@@ -9,8 +9,7 @@ copilot-agents-test/
 ├── QUICK-START.md                         # 5-minute quick start guide
 ├── AGENTS.md                              # File format specifications
 ├── WORKFLOWS.md                           # Workflow examples and scenarios
-├── SETUP-COMPLETE.md                      # Setup completion summary
-├── project-overview.md                    # Original project requirements
+├── PROJECT-REQUIREMENTS.md                # Original project requirements
 │
 └── .github/
     │
@@ -46,8 +45,8 @@ copilot-agents-test/
 | `QUICK-START.md` | 5-minute getting started guide | New users |
 | `AGENTS.md` | Detailed file format specs | All users, agents |
 | `WORKFLOWS.md` | Complete workflow examples | All users, agents |
-| `SETUP-COMPLETE.md` | Setup summary and status | System admin |
-| `project-overview.md` | Original requirements | Reference |
+| `PROJECT-REQUIREMENTS.md` | Original project requirements | Reference |
+| `outputs/` | Agent deliverables (reports, guides, briefs) | Users |
 
 ### System Configuration
 

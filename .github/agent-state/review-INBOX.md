@@ -3,7 +3,7 @@
 ### [2025-12-03 14:18] From @research
 **Subject**: Please review astronomy brief: 3I/ATLAS (astronomy)
 
-**Context**: A dedicated astronomy brief is ready: `reports/2025-12-03-3i-atlas-astronomy-brief.md`. Handoff with full context and criteria is in `/.github/agent-state/review-HANDOFF.md`.
+**Context**: A dedicated astronomy brief is ready: `outputs/2025-12-03-3i-atlas-astronomy-brief.md`. Handoff with full context and criteria is in `/.github/agent-state/review-HANDOFF.md`.
 
 **Action Required**: Validate factual accuracy against NASA (dates, distances, interstellar status), disambiguation clarity (no CERN confusion), and link functionality. Provide feedback with file:line specifics and priority.
 
@@ -24,7 +24,7 @@ The 3I/ATLAS draft is ready. It uses a provisional definition with a clear discl
 **Priority**: High
 **References**:
 - Handoff: `/.github/agent-state/review-HANDOFF.md`
-- Report: `reports/2025-12-03-3i-atlas-report.md`
+- Report: `outputs/2025-12-03-3i-atlas-report.md`
 - Research notes: `.github/agent-state/research-KB.md` → “3I/ATLAS — Definitions and Sources (2025-12-03)”
 
 ---

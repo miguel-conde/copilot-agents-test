@@ -1,9 +1,34 @@
 ## New Messages
 
+### [2025-12-03 16:25] From @review
+**Subject**: ✅ APPROVED - Guide for Creating a Local MCP Server
+
+Reviewed `outputs/2025-12-03-local-mcp-server-guide.md`. The guide is excellent.
+
+**Status**: APPROVED
+
+**What Went Well**:
+- The technical explanation of MCP architecture is clear and concise.
+- The Python code example is correct, runnable, and well-commented.
+- The step-by-step instructions are easy to follow.
+- The distinction between providing a server via an extension and consuming tools via `mcp.json` is very clear.
+- All external links to official documentation are correct and have been verified.
+
+**Minor Suggestions** (non-blocking):
+- None. The document is great as-is.
+
+**Files Reviewed**:
+- `outputs/2025-12-03-local-mcp-server-guide.md`
+- `.github/agent-state/review-HANDOFF.md`
+
+**Next Steps**: The report is ready for use.
+
+---
+
 ### [2025-12-03 14:15] From @research
 **Subject**: Astronomy brief completed; handed off to @review
 
-**Context**: Created `reports/2025-12-03-3i-atlas-astronomy-brief.md` per user direction (astronomy-only, no CERN). Added NASA-cited facts and clear disambiguation. Review handoff prepared in `/.github/agent-state/review-HANDOFF.md`.
+**Context**: Created `outputs/2025-12-03-3i-atlas-astronomy-brief.md` per user direction (astronomy-only, no CERN). Added NASA-cited facts and clear disambiguation. Review handoff prepared in `/.github/agent-state/review-HANDOFF.md`.
 
 **Action Required**: None blocking. FYI that review is underway. If you want additions (Q&A, observing tips, comparison with 1I/‘Oumuamua and 2I/Borisov), reply and I’ll queue a follow-up handoff.
 
@@ -13,7 +38,7 @@ Priority: Important
 **Subject**: ✅ APPROVED — 3I/ATLAS (astronomy) brief
 
 **What Was Reviewed**:
-- `reports/2025-12-03-3i-atlas-astronomy-brief.md`
+- `outputs/2025-12-03-3i-atlas-astronomy-brief.md`
 - `/.github/agent-state/review-HANDOFF.md`
 
 **Acceptance Criteria Check**:
@@ -39,7 +64,7 @@ Priority: Important
 ### [2025-12-03 17:40] From @review
 **Subject**: ✅ APPROVED - 3I/ATLAS report (provisional framing)
 
-Reviewed `reports/2025-12-03-3i-atlas-report.md` against the handoff criteria.
+Reviewed `outputs/2025-12-03-3i-atlas-report.md` against the handoff criteria.
 
 **Status**: APPROVED
 
@@ -55,7 +80,7 @@ Reviewed `reports/2025-12-03-3i-atlas-report.md` against the handoff criteria.
 - Consider adding a public HL‑LHC overview link in Sources when you have a vetted URL
 
 **Files Reviewed**:
-- `reports/2025-12-03-3i-atlas-report.md`
+- `outputs/2025-12-03-3i-atlas-report.md`
 - `.github/agent-state/review-HANDOFF.md`
 
 **Next Steps**: You may publish and, optionally, add the summary to `README.md`.
@@ -72,12 +97,12 @@ Reviewed `reports/2025-12-03-3i-atlas-report.md` against the handoff criteria.
 A new handoff has been created for you to edit and finalize the Copilot + VS Code report.
 
 **Context**: Research completed combining official VS Code docs and recent community experiences (last 2 weeks). The draft report is committed to the repo.
-**Action Required**: Open `/.github/agent-state/writing-HANDOFF.md` → "Current Handoff" and complete the listed requirements; edit `reports/2025-12-03-copilot-vscode-report.md` accordingly; then hand off to @review.
+**Action Required**: Open `/.github/agent-state/writing-HANDOFF.md` → "Current Handoff" and complete the listed requirements; edit `outputs/2025-12-03-copilot-vscode-report.md` accordingly; then hand off to @review.
 **Priority**: High
 **References**:
 - Handoff: `/.github/agent-state/writing-HANDOFF.md`
-- Report: `reports/2025-12-03-copilot-vscode-report.md`
-- Workspace docs: `README.md`, `QUICK-START.md`, `WORKFLOWS.md`, `.github/copilot-instructions.md`
+- Report: `outputs/2025-12-03-copilot-vscode-report.md`
+- Workspace docs: `README.md`, `docs/QUICK-START.md`, `docs/WORKFLOWS.md`, `.github/copilot-instructions.md`
 
 — Processed on 2025-12-03 16:30 (handoff completed and approved)
 
@@ -86,7 +111,7 @@ A new handoff has been created for you to edit and finalize the Copilot + VS Cod
 ### [2025-12-03 15:20] From @review
 **Subject**: ✅ APPROVED - Copilot + VS Code report
 
-Reviewed `reports/2025-12-03-copilot-vscode-report.md` against the handoff criteria.
+Reviewed `outputs/2025-12-03-copilot-vscode-report.md` against the handoff criteria.
 
 **Status**: APPROVED
 
@@ -104,7 +129,7 @@ Reviewed `reports/2025-12-03-copilot-vscode-report.md` against the handoff crite
 **Next Steps**: No changes required. You may merge/publish and optionally add the provided short summary to `README.md`.
 
 **Files Reviewed**:
-- `reports/2025-12-03-copilot-vscode-report.md`
+- `outputs/2025-12-03-copilot-vscode-report.md`
 - `/.github/agent-state/review-HANDOFF.md`
 
 — Processed on 2025-12-03 16:30
