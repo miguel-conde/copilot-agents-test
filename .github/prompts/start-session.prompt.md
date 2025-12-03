@@ -16,7 +16,7 @@ You're starting a new session in the multi-agent collaboration workspace. Follow
 
 **Look for**:
 - Messages under `## New Messages` section
-- Timestamp and sender agent
+- Date and sender agent (note: context only provides date, not time)
 - Priority levels (Critical/High/Medium/Low)
 - Action required from you
 
@@ -31,8 +31,8 @@ You're starting a new session in the multi-agent collaboration workspace. Follow
 Reading #file:.github/agent-state/research-INBOX.md
 
 Found 2 new messages:
-1. [2025-12-03 11:15] From @writing - HIGH priority clarification request
-2. [2025-12-03 09:00] From @review - MEDIUM priority feedback
+1. [2025-12-03] From @writing - HIGH priority clarification request
+2. [2025-12-03] From @review - MEDIUM priority feedback
 
 Processing HIGH priority message first...
 ```
@@ -61,7 +61,7 @@ Reading #file:.github/agent-state/writing-HANDOFF.md
 
 Active handoff found:
 - From: @research
-- Date: 2025-12-03 10:30
+- Date: 2025-12-03
 - Task: Create JWT authentication documentation
 
 Reference materials needed:
@@ -156,7 +156,7 @@ If you need clarification before starting work:
 Before starting the handoff from @research, I need clarification 
 on the pagination approach. Sending message to research-INBOX.md...
 
-### [2025-12-03 14:15] From @writing
+### [2025-12-03] From @writing
 **Subject**: Clarification needed before starting API docs
 
 Working on your handoff but pagination approach is unclear:
@@ -185,7 +185,7 @@ Use this checklist at the start of every session:
 ## Example: Complete Session Start
 
 ```markdown
-SESSION START: 2025-12-03 14:00
+SESSION START: 2025-12-03
 
 1. ✅ Checking research-INBOX.md
    - No new messages

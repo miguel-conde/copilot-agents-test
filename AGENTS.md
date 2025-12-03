@@ -30,7 +30,7 @@ All inter-agent communication uses these three file types per agent:
 
 **When sending messages**:
 - Add under `## New Messages` section
-- Use timestamp format: `[YYYY-MM-DD HH:MM]`
+- Use date format: `[YYYY-MM-DD]` (time not available in context)
 - Include: Subject, Context, Action Required, Priority
 - Be specific: reference exact file paths and line numbers
 
