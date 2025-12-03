@@ -1,8 +1,9 @@
----
 description: Document lessons learned, patterns, or decisions in your Knowledge Base
 ---
 
-# Update Knowledge Base
+# Update KB
+
+Authority note: Operational guidance for KB updates. KB format is defined in `.github/instructions/kb-format.instructions.md`; behavioral rules are in `AGENTS.md`.
 
 You've completed significant work and learned something valuable. Document it in your KB file to preserve this knowledge for future reference.
 

@@ -6,6 +6,8 @@ applyTo: "**/*-HANDOFF.md"
 
 # HANDOFF File Format Guidelines
 
+Authority note: Format specifications only. For behavioral rules and workflows, see `AGENTS.md`.
+
 This file provides format specifications for agent HANDOFF files used in the multi-agent collaboration system.
 
 ## File Purpose

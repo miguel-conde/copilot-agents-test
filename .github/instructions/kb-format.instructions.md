@@ -6,6 +6,10 @@ applyTo: "**/*-KB.md"
 
 # KB (Knowledge Base) File Format Guidelines
 
+Authority note: This file defines KB format specifications only. Behavioral rules and workflows are in `AGENTS.md`.
+
+Authority note: This document defines KB format only. Behavioral rules and required workflows are centralized in `AGENTS.md`.
+
 This file provides format specifications for agent KB files used in the multi-agent collaboration system.
 
 ## File Purpose

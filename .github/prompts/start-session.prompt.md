@@ -4,6 +4,8 @@ description: Proper session initialization checklist for multi-agent workspace
 
 # Session Initialization
 
+Authority note: Operational checklist prompt. Behavioral rules and file formats are defined in `AGENTS.md` and `.github/instructions/*.instructions.md`.
+
 You're starting a new session in the multi-agent collaboration workspace. Follow this checklist to ensure you have all necessary context before beginning work.
 
 ## Required Checks (Do These FIRST)

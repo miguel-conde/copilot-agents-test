@@ -6,6 +6,8 @@ applyTo: "**/*-INBOX.md"
 
 # INBOX File Format Guidelines
 
+Authority note: This file defines format specifications only. Behavioral rules and workflows live in `AGENTS.md`.
+
 This file provides format specifications for agent INBOX files used in the multi-agent collaboration system.
 
 ## File Purpose

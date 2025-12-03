@@ -2,23 +2,9 @@
 
 This workspace uses a multi-agent collaboration pattern where specialized agents work together through file-based communication.
 
-## System Overview
+## System Overview (Behavioral details live in `AGENTS.md`)
 
-### Agent Roles
-
-Three specialized agents collaborate on tasks:
-
-- **Research Agent** (`@research`): Investigates technical solutions, analyzes requirements, compares approaches
-- **Writing Agent** (`@writing`): Creates documentation, writes code, implements solutions based on research
-- **Review Agent** (`@review`): Validates output quality, provides feedback, ensures standards compliance
-
-### Communication Mechanism
-
-Agents collaborate asynchronously through three types of files:
-
-1. **INBOX** (`*-INBOX.md`): Message queue for inter-agent communication
-2. **HANDOFF** (`*-HANDOFF.md`): Work assignments with context and acceptance criteria
-3. **KB** (`*-KB.md`): Knowledge base of lessons learned and decisions
+This file provides a high-level overview and file map for the multi-agent system. For authoritative behavior, workflows, and quality standards, see `AGENTS.md`. For exact file formats, see `.github/instructions/*.instructions.md`.
 
 ## File Locations
 
@@ -45,26 +31,12 @@ Agents collaborate asynchronously through three types of files:
     └── review-KB.md
 ```
 
-## Collaboration Flow
+## Collaboration Flow and Rules
 
-**Typical Workflow**: Research → Writing → Review
-
-1. **@research** investigates, documents findings in KB, creates handoff for @writing
-2. **@writing** implements solution, creates documentation, hands off to @review
-3. **@review** validates quality, provides feedback, approves or requests revisions
-
-**Key Principles**:
-- Agents check their INBOX and HANDOFF files at session start
-- All communication is file-based and asynchronous
-- Knowledge is preserved in KB files for future reference
-- Handoffs include complete context and acceptance criteria
+Refer to `AGENTS.md` for end-to-end workflows, mandatory behaviors, acceptance criteria usage, and quality standards. This document intentionally avoids duplicating those details.
 
 ## Additional Documentation
 
-- **AGENTS.md**: Behavioral protocols and collaboration rules (automatically applied to all agents)
-- **WORKFLOWS.md**: Detailed workflow scenarios and examples
-- **QUICK-START.md**: 5-minute onboarding guide
-
----
-
-**Note**: Detailed format specifications are automatically provided when editing INBOX, HANDOFF, or KB files via `.github/instructions/*.instructions.md` files.
+- Behavioral rules and workflows: `AGENTS.md`
+- File format specifications: `.github/instructions/*.instructions.md`
+- Prompts and operational checklists: `.github/prompts/*`

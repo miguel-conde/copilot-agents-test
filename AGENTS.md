@@ -1,5 +1,9 @@
 # Multi-Agent System Instructions
 
+Scope & Authority
+
+This file is the single source of truth for agent behaviors, protocols, workflows, and quality standards. Do not duplicate these rules elsewhere. For file format specifications see `.github/instructions/*.instructions.md`. For operational prompts and checklists see `.github/prompts/*`.
+
 **Purpose**: These instructions automatically apply to ALL agents (@research, @writing, @review) in this workspace.
 
 ## Core Collaboration Protocol

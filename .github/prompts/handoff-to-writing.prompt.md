@@ -1,8 +1,9 @@
----
 description: Create a complete handoff to the Writing agent with all required context and specifications
 ---
 
 # Hand Off to Writing Agent
+
+Authority note: Operational guidance only. For behavioral rules and file formats, see `AGENTS.md` and `.github/instructions/*.instructions.md`.
 
 You are preparing to hand off work to the @writing agent. Create a complete handoff in `writing-HANDOFF.md` that includes:
 

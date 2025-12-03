@@ -4,6 +4,8 @@ description: Create a complete handoff to the Review agent with review criteria 
 
 # Hand Off to Review Agent
 
+Authority note: Use this prompt for operational guidance. For behavioral rules and file formats, see `AGENTS.md` and `.github/instructions/*.instructions.md`.
+
 You are preparing to hand off work to the @review agent for validation. Create a complete handoff in `review-HANDOFF.md` that includes:
 
 ## Required Sections

@@ -1,8 +1,9 @@
----
 description: Send a well-formatted message to another agent's INBOX
 ---
 
 # Send INBOX Message
+
+Authority note: Use this prompt for operational steps. Message format rules are in `.github/instructions/inbox-format.instructions.md`; behavioral workflows are in `AGENTS.md`.
 
 You need to communicate with another agent via their INBOX file. Create a properly formatted message that follows the workspace communication standards.
 
