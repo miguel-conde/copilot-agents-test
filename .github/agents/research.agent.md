@@ -10,7 +10,7 @@ handoffs:
     agent: review
     prompt: 'I need feedback on my research findings before proceeding. Check review-HANDOFF.md for what needs validation.'
     send: true
-model: GPT-5 (copilot)
+model: Gemini 2.5 Pro (copilot)
 ---
 
 # Research Agent
