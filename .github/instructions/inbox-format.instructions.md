@@ -46,7 +46,7 @@ Files: <List of relevant file paths>
 ## Message Format Requirements
 
 ### Header Components (Required)
-- **Date**: `[YYYY-MM-DD]` format (time not available; agents only receive date from context)
+- **Timestamp**: `[YYYY-MM-DD HH:MM]` format
 - **From**: Sender agent name with @ prefix (e.g., `@research`, `@writing`, `@review`)
 - **Subject**: Clear, descriptive subject line (5-10 words)
 
@@ -65,7 +65,7 @@ Files: <List of relevant file paths>
 
 ### Example 1: Request for Review
 ```markdown
-### [2025-12-03] From @writing
+### [2025-12-03 14:30] From @writing
 **Subject**: Code review needed for authentication module
 
 I've completed the authentication implementation based on research findings. 
@@ -88,7 +88,7 @@ Files:
 
 ### Example 2: Information Sharing
 ```markdown
-### [2025-12-03] From @research
+### [2025-12-03 10:15] From @research
 **Subject**: New framework recommendation
 
 Based on performance analysis, I recommend migrating to Fastify framework.

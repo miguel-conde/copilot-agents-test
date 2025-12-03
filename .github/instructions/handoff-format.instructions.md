@@ -66,7 +66,7 @@ After completion: <What to do next, who to hand off to>
 
 ### Header Components (Required)
 - **From**: Agent initiating the handoff (@agentname)
-- **Date**: When handoff was created (YYYY-MM-DD; time not available)
+- **Date**: When handoff was created (YYYY-MM-DD HH:MM)
 - **Task**: Clear, concise task title (5-10 words)
 
 ### Context Section (Required)
@@ -110,7 +110,7 @@ After completion: <What to do next, who to hand off to>
 ## Current Handoff
 
 **From**: @research  
-**Date**: 2025-12-03  
+**Date**: 2025-12-03 14:30  
 **Task**: Create API documentation for user service
 
 ### Context
