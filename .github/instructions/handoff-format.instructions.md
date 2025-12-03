@@ -8,6 +8,12 @@ applyTo: "**/*-HANDOFF.md"
 
 Authority note: Format specifications only. For behavioral rules and workflows, see `AGENTS.md`.
 
+**CRITICAL**: Before creating any HANDOFF, agents must get the current timestamp by running:
+```bash
+date '+%Y-%m-%d %H:%M:%S'
+```
+Use the actual output in the date field—do not fabricate or estimate times.
+
 This file provides format specifications for agent HANDOFF files used in the multi-agent collaboration system.
 
 ## File Purpose
@@ -66,7 +72,7 @@ After completion: <What to do next, who to hand off to>
 
 ### Header Components (Required)
 - **From**: Agent initiating the handoff (@agentname)
-- **Date**: When handoff was created (YYYY-MM-DD HH:MM)
+- **Date**: When handoff was created (YYYY-MM-DD HH:MM:SS; get actual time by running `date '+%Y-%m-%d %H:%M:%S'`)
 - **Task**: Clear, concise task title (5-10 words)
 
 ### Context Section (Required)

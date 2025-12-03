@@ -8,6 +8,12 @@ applyTo: "**/*-INBOX.md"
 
 Authority note: This file defines format specifications only. Behavioral rules and workflows live in `AGENTS.md`.
 
+**CRITICAL**: Before creating any INBOX message, agents must get the current timestamp by running:
+```bash
+date '+%Y-%m-%d %H:%M:%S'
+```
+Use the actual output in the message header—do not fabricate or estimate times.
+
 This file provides format specifications for agent INBOX files used in the multi-agent collaboration system.
 
 ## File Purpose
@@ -46,7 +52,7 @@ Files: <List of relevant file paths>
 ## Message Format Requirements
 
 ### Header Components (Required)
-- **Timestamp**: `[YYYY-MM-DD HH:MM]` format
+- **Timestamp**: `[YYYY-MM-DD HH:MM:SS]` format (get actual time by running `date '+%Y-%m-%d %H:%M:%S'` in terminal)
 - **From**: Sender agent name with @ prefix (e.g., `@research`, `@writing`, `@review`)
 - **Subject**: Clear, descriptive subject line (5-10 words)
 

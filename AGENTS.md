@@ -29,8 +29,9 @@ All inter-agent communication uses these three file types per agent:
 **Rule**: MUST check at session start and after completing work
 
 **When sending messages**:
+- Get current timestamp by running: `date '+%Y-%m-%d %H:%M:%S'` in terminal
 - Add under `## New Messages` section
-- Use timestamp format: `[YYYY-MM-DD HH:MM]`
+- Use timestamp format: `[YYYY-MM-DD HH:MM:SS]` with actual time from command
 - Include: Subject, Context, Action Required, Priority
 - Be specific: reference exact file paths and line numbers
 

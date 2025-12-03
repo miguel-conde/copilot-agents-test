@@ -6,6 +6,12 @@ description: Proper session initialization checklist for multi-agent workspace
 
 Authority note: Operational checklist prompt. Behavioral rules and file formats are defined in `AGENTS.md` and `.github/instructions/*.instructions.md`.
 
+**Note**: When you create messages or handoffs during your session, you must get the actual current timestamp by running:
+```bash
+date '+%Y-%m-%d %H:%M:%S'
+```
+Never fabricate or estimate timestamps.
+
 You're starting a new session in the multi-agent collaboration workspace. Follow this checklist to ensure you have all necessary context before beginning work.
 
 ## Required Checks (Do These FIRST)
